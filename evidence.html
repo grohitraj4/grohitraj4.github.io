@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How claims are labelled — Rohit Raj Gunti</title>
+<meta name="description" content="The eight evidence labels used across this portfolio, what each one licenses a reader to conclude, and why there are eight rather than seven.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="topbar__name" href="index.html">Rohit Raj Gunti</a>
+    <nav aria-label="Main">
+      <a href="index.html#software">Software</a>
+      <a href="index.html#case-studies">Case studies</a>
+      <a href="index.html#investigations">Research</a>
+      <a href="index.html#publications">Publications</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <div class="hero">
+    <h1>How claims are labelled</h1>
+    <p class="hero__lede">Every claim across this portfolio carries one of eight labels, so a reader can tell a measured result from a reported one without having to trust the tone it is written in.</p>
+    <p class="meta-line">The labels are enforced: a script fails the build if a claim appears on a public page without one.</p>
+  </div>
+
+  <section style="padding-top:0">
+    <h2 style="border-top:0; padding-top:0">Project status</h2>
+    <p class="section__note">Shown on the homepage, so nothing unfinished can read as finished.</p>
+    <div class="scroll-x" role="region" aria-label="Scrollable table" tabindex="0">
+    <table class="data">
+      <thead><tr><th>Status</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td><span class="status status--executed">Executed &amp; reproducible</span></td><td>Run end to end. Inputs, code, numbers and outputs are available and the run can be repeated.</td></tr>
+        <tr><td><span class="status status--complete">Completed</span></td><td>Finished work with a stated method. Not an experiment, so not reproducible in the same sense.</td></tr>
+        <tr><td><span class="status status--building">In development</span></td><td>Working software under active development. Capability exists; scientific correctness is a separate question and is answered separately.</td></tr>
+        <tr><td><span class="status status--proposed">Proposed &middot; not run</span></td><td>Designed in enough detail to implement. Nothing has been executed.</td></tr>
+        <tr><td><span class="status status--literature">Literature-based</span></td><td>Reading and analysis of published work. No experiment behind it.</td></tr>
+        <tr><td><span class="status status--held">Institutional &middot; not published</span></td><td>Real work that is not mine to release here. Named as a research area, with no artifact shown.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>The eight claim labels</h2>
+    <p class="section__note">Used within project pages, claim by claim.</p>
+
+    <dl class="legend__body" style="padding:0">
+      <dt>Verified result</dt>
+      <dd>A number produced by code in this portfolio, from inputs available publicly, which I have run and whose output is recorded here. You may rely on it as stated, at the scope stated.</dd>
+      <dt>Reported, not inspected</dt>
+      <dd>A result I obtained previously whose underlying files were not available while preparing this portfolio. Treat it as a claim about my recollection, not as evidence.</dd>
+      <dt>Unreconciled</dt>
+      <dd>Two sources about the same fact disagree and I cannot currently resolve which is right. Neither number is presented as the answer.</dd>
+      <dt>Implemented capability</dt>
+      <dd>Software exists and is tested that does this. A tested capability is not a validated result.</dd>
+      <dt>Research in progress</dt>
+      <dd>Work underway with no result yet. No number is attached, because there is none.</dd>
+      <dt>Proposed method</dt>
+      <dd>A design or approach that has not been implemented. Reasoning only.</dd>
+      <dt>Literature-derived</dt>
+      <dd>A synthesis of published work, cited. The contribution is the organisation and the reading, not new evidence.</dd>
+      <dt>Not established</dt>
+      <dd>Named explicitly because a reader might otherwise assume it. Used where the absence of a claim would be read as a claim.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Why &ldquo;Not established&rdquo; exists</h2>
+    <p>It is the label that does the most work, and the one most portfolios lack.</p>
+    <p>A page showing a protein&ndash;ligand simulation with contact analysis invites the reader to conclude that binding was demonstrated. Nothing on the page said so, but nothing stopped it either. Marking the absent claim explicitly is the difference between a page that is technically accurate and a page that is honest.</p>
+  </section>
+
+  <section>
+    <h2>Why eight and not seven</h2>
+    <p>There were seven. An eighth was added when a claim turned up that none of them fitted: a software test count I had reported previously, against an inspected session that disagreed with it.</p>
+    <p>The temptation was to file it under <em>Reported, not inspected</em> &mdash; which would have been false, because the inspection is exactly what produced the problem. A label that is almost right is worse than an extra label, because it launders a known inconsistency into a familiar category and the reader stops looking. The scheme is meant to be added to when reality does not fit it, not rounded off to fit.</p>
+  </section>
+
+  <section>
+    <h2>What the labels do not do</h2>
+    <p>They do not make a claim true. A <em>Verified result</em> can be verified at the wrong scope, and most over-claiming in computational work happens exactly that way &mdash; a correct number presented as answering a question it does not answer.</p>
+    <p>That is why each verified claim also states what it does <em>not</em> establish. The label says how the evidence was obtained; the scope statement says what it is evidence <em>for</em>. Both are needed, and software tests and scientific validation are counted separately throughout. A passing test suite shows the code does what it was told to do. It says nothing about whether the physics is right.</p>
+  </section>
+
+  <a class="back" href="index.html">Back to the portfolio</a>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Written with AI assistance; the scientific claims, their classification and their limitations are mine.</p>
+  </div>
+</footer>
+
+</body>
+</html>

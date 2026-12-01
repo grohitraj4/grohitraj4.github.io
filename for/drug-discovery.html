@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drug discovery &amp; computational chemistry — Rohit Raj Gunti</title>
+<meta name="description" content="Molecular simulation, protein–ligand systems, OpenMM, protein dynamics, QM/MM methodology and scientific machine learning. One page, with the executable evidence named.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="topbar__name" href="../index.html">Rohit Raj Gunti</a>
+    <nav aria-label="Main">
+      <a href="../index.html#software">Software</a>
+      <a href="../index.html#case-studies">Case studies</a>
+      <a href="../index.html#investigations">Research</a>
+      <a href="../index.html#publications">Publications</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <div class="hero">
+    <h1>Drug discovery and computational chemistry</h1>
+    <p class="hero__lede">I work on the simulation side: preparing protein&ndash;ligand systems correctly, running them under a force field whose energy function has been checked against an independent implementation, and knowing which observables the trajectory actually supports.</p>
+    <p class="meta-line">Research scientist, Department of Chemistry, SMU &nbsp;|&nbsp; PhD Information Science &amp; AI, 2026 &nbsp;|&nbsp; <a href="../index.html">Full portfolio</a></p>
+  </div>
+
+  <section style="padding-top:0">
+    <h2 style="border-top:0; padding-top:0">Start here: the evidence you can execute</h2>
+    <p><a href="../projects/e1-reference-validation.html"><strong>T4 lysozyme L99A &ndash; p-xylene cross-implementation validation</strong></a>. OpenMM 8.6.1 reproduces published AMBER 9 sander potential energies across complex, receptor and isolated ligand &mdash; 18 of 18 term comparisons within tolerances declared before the run. The derived difference E(complex)&nbsp;&minus;&nbsp;E(receptor)&nbsp;&minus;&nbsp;E(ligand) agrees to <strong>0.0003&nbsp;kcal/mol</strong>.</p>
+    <p>Two configuration mismatches had to be diagnosed first, and the diagnosis is the interview material:</p>
+    <div class="scroll-x" role="region" aria-label="Scrollable table" tabindex="0">
+    <table class="data">
+      <thead><tr><th>Mismatch</th><th>Diagnosis</th></tr></thead>
+      <tbody>
+        <tr><td>&asymp;99 kcal/mol on the complex</td><td>OpenMM adds a nonpolar surface-area term to generalised Born by default; the reference ran <code>gbsa=0</code>. On the 18-atom ligand that same term was worth +4.12 against a total of &minus;4.35 &mdash; the small system exposed proportionally what the large one hid.</td></tr>
+        <tr><td>5.70 kcal/mol in the bond term</td><td>AMBER <code>ntf=2</code> omits hydrogen-bond energies from the sum, which is a different switch from <code>ntc=2</code>, which constrains them. Confirmed structurally rather than by documentation: OpenMM builds exactly 1,318 bond terms under hydrogen constraints, equal to the topology's own count of non-hydrogen bonds.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Followed by 10&nbsp;ps of Langevin dynamics with trajectory analysis. The six residues closest to the ligand are those lining the engineered L99A cavity, the closest being the mutation site itself &mdash; which is what a correct preparation should produce, and the check that would have caught a mis-placed ligand.</p>
+  </section>
+
+  <section>
+    <h2>What I can do, and at what scope</h2>
+    <div class="scroll-x" role="region" aria-label="Scrollable table" tabindex="0">
+    <table class="data">
+      <thead><tr><th>Capability</th><th>Demonstrated by</th></tr></thead>
+      <tbody>
+        <tr><td>Protein&ndash;ligand system preparation from AMBER topologies, implicit and explicit solvent</td><td>E1 case study; and routinely in the simulation systems I build at SMU</td></tr>
+        
+        <tr><td>Force-field and energy-function debugging at term level</td><td>E1 &mdash; both mismatches above</td></tr>
+        <tr><td>MD protocol design: integrator, timestep, constraints, thermostat coupling</td><td>E1 production run, with the equipartition check on the thermostat</td></tr>
+        <tr><td>Trajectory analysis with explicit conventions &mdash; RMSD selection and alignment frame, RMSF, radius of gyration, contacts, cavity displacement</td><td>E1 analysis stage</td></tr>
+        <tr><td>Knowing which claims a trajectory supports</td><td>E1 states plainly that 10&nbsp;ps supports no binding claim</td></tr>
+        <tr><td>QM/MM methodology &mdash; region convergence, embedding, boundary treatment, barriers versus rates</td><td>Methodological study from published sources; write-up not yet public</td></tr>
+        
+        <tr><td>Coarse-grained and stochastic dynamics; memory effects and Markov state model assumptions</td><td><a href="../projects/protein-dynamics-ml.html">Method lineage and comparison</a>, literature-based</td></tr>
+        <tr><td>Structure prediction and its limits for dynamics</td><td><a href="../projects/alphafold-protein-structure.html">AlphaFold architecture reading</a>, literature-based</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>What I have not done</h2>
+    <div class="callout">
+      <p>I have not run a binding free energy calculation, designed a compound, or contributed to a discovery programme. No result in this portfolio is a drug-design result.</p>
+      <p>The transferable part is the layer underneath: systems prepared correctly, energy functions checked against an independent implementation, protocols whose assumptions are stated, and observables reported with the conventions that make them meaningful. That is the layer where computational chemistry quietly goes wrong.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Software I build for this work</h2>
+    <p class="lede-sans">In my role at SMU I design and build the group's molecular simulation and analysis platform, agent-driven simulation pipelines, and the research computing environment researchers use to run work on a SLURM cluster. These are institutional systems: they are not published here, and none has been scientifically validated.</p>
+    
+  </section>
+
+  <a class="back" href="../index.html">Full portfolio</a>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Written with AI assistance; the scientific claims, their classification and their limitations are mine.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protein Dynamics &amp; Learned Representations — Rohit Raj Gunti</title>
+<meta name="description" content="Investigating stochastic and learned models of protein conformational dynamics, and what structure-prediction architectures do and do not encode about motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="topbar__name" href="../index.html">Rohit Raj Gunti</a>
+    <nav aria-label="Main">
+      <a href="../index.html#software">Software</a>
+      <a href="../index.html#case-studies">Case studies</a>
+      <a href="../index.html#investigations">Research</a>
+      <a href="../index.html#publications">Publications</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <div class="hero">
+    <h1>Protein dynamics and stochastic modelling</h1>
+    <p class="hero__lede">Can a learned stochastic model represent peptide conformational transitions well enough to be useful &mdash; and what does each formulation in the lineage give up to gain what it gains?</p>
+    <p class="meta-line"><span class="status status--literature">Literature-based</span> &nbsp; Method lineage and comparison &nbsp;|&nbsp; No experimental results</p>
+  </div>
+
+  <section style="padding-top:0">
+    <h2 style="border-top:0; padding-top:0">The research question, stated so it can fail</h2>
+    <p>Structure prediction gives a static pose with a confidence estimate. Function depends on motion between poses. This page covers the dynamics half of that gap: what stochastic differential equation and machine-learning formulations can represent about conformational transitions, what each assumes, and where identifiability becomes a problem. The <a href="alphafold-protein-structure.html">structure-prediction half</a> is a separate page, because the two questions are answerable independently.</p>
+    <p>The operative distinction in this literature is <strong>memory</strong>, not continuous versus discrete time. Projecting a high-dimensional dynamics onto a few coordinates &mdash; the Mori&ndash;Zwanzig construction &mdash; leaves a memory kernel behind, and whether a method represents that kernel, approximates it, or assumes it away is what separates the approaches. A Markov state model handles it by choosing a lag time long enough that memory has decayed, which is why lag-time selection is not a tuning detail but the central modelling assumption.</p>
+  </section>
+
+  <section>
+    <h2>What exists, and what does not</h2>
+
+    <div class="claim">
+      <div class="claim__status">Research in progress</div>
+      <div class="claim__body">
+        <p><strong>A method-lineage map.</strong> <em>In preparation; not yet written up as a publishable note.</em> How the field moved from Markov state models through time-lagged and variational representation learning to neural stochastic differential equations and generative ensemble methods, with what each approach gained and what it traded away.</p>
+      </div>
+    </div>
+
+    <div class="claim">
+      <div class="claim__status claim__status--lit">Literature-derived</div>
+      <div class="claim__body">
+        <p><strong>A method-comparison matrix.</strong> Each approach against its assumptions, data requirements, what it actually predicts, and its known failure modes. Written to support a baseline choice rather than to survey the field.</p>
+      </div>
+    </div>
+
+    <div class="claim">
+      <div class="claim__status claim__status--lit">Literature-derived</div>
+      <div class="claim__body">
+        <p><strong>An annotated architecture reading</strong>, covering where dynamical information sits inside a structure-prediction network. It lives on its own page: <a href="alphafold-protein-structure.html">AlphaFold and AI protein structure</a>.</p>
+      </div>
+    </div>
+
+    <div class="claim">
+      <div class="claim__status">Research in progress</div>
+      <div class="claim__body">
+        <p><strong>Mathematical formulation.</strong> The Langevin and stochastic-differential-equation formulations, stating precisely what is learned, what is assumed, and where identifiability becomes a problem.</p>
+      </div>
+    </div>
+
+    <div class="claim">
+      <div class="claim__status">Proposed method</div>
+      <div class="claim__body">
+        <p><strong>Hypothesis cards, marked not run.</strong> Each hypothesis is recorded in a structured card carrying its falsification experiment, baselines, required data, estimated compute, and two fields that stay fixed until an experiment happens: approval to execute, false; experimental result, not run. The format makes it impossible to mistake a hypothesis for a finding, which is the failure mode this whole project is designed against.</p>
+      </div>
+    </div>
+
+    <div class="claim">
+      <div class="claim__status">Proposed method</div>
+      <div class="claim__body">
+        <p><strong>A public-data pilot.</strong> A small, honestly labelled toy experiment on a standard public system, fitting a simple stochastic model to published trajectory data and reporting what it fails to capture. Not built yet. It is the single addition that would change this project most, because it would show execution rather than reading.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Scope and ownership</h2>
+    <p>Everything on this page is built from published literature and public benchmark systems. Research directions belonging to institutional projects, and any hypothesis developed inside them, are not disclosed here. Where an illustrative example is needed, it is constructed from public data rather than drawn from ongoing work.</p>
+  </section>
+
+  <a class="back" href="../index.html">Back to all projects</a>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Written with AI assistance; the scientific claims, their classification and their limitations are mine.</p>
+  </div>
+</footer>
+
+</body>
+</html>

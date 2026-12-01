@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scientific AI &amp; agentic AI — Rohit Raj Gunti</title>
+<meta name="description" content="LLM evaluation, scientific agents, evidence synthesis, research knowledge management, automated scientific workflows and verification gates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="topbar__name" href="../index.html">Rohit Raj Gunti</a>
+    <nav aria-label="Main">
+      <a href="../index.html#software">Software</a>
+      <a href="../index.html#case-studies">Case studies</a>
+      <a href="../index.html#investigations">Research</a>
+      <a href="../index.html#publications">Publications</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <div class="hero">
+    <h1>Scientific AI and agentic AI</h1>
+    <p class="hero__lede">My doctorate and my publication record are in evaluating language models. I now apply that to scientific agents: building them, and building the gates that decide whether to trust what they produce.</p>
+    <p class="meta-line">PhD Information Science &amp; AI, UT Knoxville, 2026 &nbsp;|&nbsp; 5 peer-reviewed publications &nbsp;|&nbsp; <a href="../index.html">Full portfolio</a></p>
+  </div>
+
+  <section style="padding-top:0">
+    <h2 style="border-top:0; padding-top:0">Start here: evidence synthesis on what models can actually do</h2>
+    <p><strong>Scientific AI evidence map.</strong> 40 PDFs screened to 38 distinct studies, each classified by the role the model actually played rather than by what the abstract claimed: generating ideas, selecting among them, or executing the work. <em>The full write-up is not yet public.</em></p>
+    
+    <p>That three-way split is the finding. The literature separates these because they are different capabilities, and because <strong>model self-assessment does not track expert judgement</strong> &mdash; which is the result that governs how an agent should be built. An agent that generates and then grades its own output is relying on the one capability the evidence says is weakest.</p>
+  </section>
+
+  <section>
+    <h2>What that implies, built</h2>
+    <p><a href="../projects/scientific-ai-agents.html"><strong>Scientific AI Agents and Research Commons</strong></a> &mdash; an architecture that separates generation from selection from validation, with one verification gate specified in enough detail to implement. <span class="status status--proposed">Proposed &middot; not run</span></p>
+    <p><strong>Agent-driven simulation pipelines</strong>, built in my role at SMU &mdash; a language model driving real OpenMM work end to end, with human approval required before anything consequential, <em>including before a restart</em>, because a resumed run that silently changes the ensemble is the failure this guards against. <span class="status status--held">Institutional &middot; not published</span></p>
+    
+  </section>
+
+  <section>
+    <h2>Evaluation and verification, concretely</h2>
+    <div class="scroll-x" role="region" aria-label="Scrollable table" tabindex="0">
+    <table class="data">
+      <thead><tr><th>Practice</th><th>Where it shows</th></tr></thead>
+      <tbody>
+        <tr><td>Tool-contract enforcement &mdash; schema violations as a tested failure condition, not a runtime surprise</td><td>Simulation systems I build at SMU; institutional, not published</td></tr>
+        
+        <tr><td>Unit-aware parameter validation that <em>rejects</em> ambiguous input rather than guessing</td><td>Simulation systems I build at SMU; institutional, not published</td></tr>
+        
+        <tr><td>Adversarial testing of safeguards, against cases built to defeat them rather than expected use</td><td>Simulation systems I build at SMU; institutional, not published</td></tr>
+        
+        <tr><td>Approval gating on consequential actions, with the gate itself tested</td><td>Simulation systems I build at SMU; institutional, not published</td></tr>
+        
+        <tr><td>Negative controls on determinism claims &mdash; and reporting when the control fails</td><td><a href="../projects/e1-reference-validation.html">E1 checkpoint test</a>: two controls failed before one worked, and the failures are published</td></tr>
+        <tr><td>A claim-labelling scheme enforced by a script that fails the build on an unlabelled claim</td><td><a href="../evidence.html">Eight evidence labels</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="lede-sans">The last two are the ones worth asking about. A test with no negative control is evidence only that it did not crash, and most AI evaluation in scientific contexts is missing exactly that.</p>
+  </section>
+
+  <section>
+    <h2>Research knowledge management</h2>
+    <p>Designing record schemas, provenance tracking and retrieval for biomedical research literature, so that a claim in a knowledge base carries the evidence it rests on. This is where my Information Science training transfers most directly into laboratory research. <span class="status status--held">Institutional &middot; not published</span></p>
+  </section>
+
+  <section>
+    <h2>Publications</h2>
+    <ol class="pubs">
+      <li><div>Gunti, R., &amp; Potnis, D. Proposing a minimal-coding methodology to customize large language models to automate services in information organizations.<span class="venue">Information Services and Use, 2026</span></div></li>
+      <li><div>Gunti, R. R., Dilinika, J. M. S., Ghanta, D., Galat, D., and others. Overview and Joint Report of the Voight-Kampff Task of the ELOQUENT 2026 Lab for Evaluating Generative Language Model Quality.<span class="venue">CLEF 2026 Working Notes. Accepted, in press</span></div></li>
+      <li><div>Gunti, R. R., &amp; Dilinika, J. M. S. Detecting User Stances on AI-Generated YouTube Content.<span class="venue">IEEE International Conference on Smart Computing and Systems Engineering, 2026</span></div></li>
+      <li><div>Gunti, R. R., &amp; Rorissa, A. A Dual of Stacked Attention Networks and VGG-16 Model-Based Visual Question Answering Evaluation.<span class="venue">CLEF 2023 Working Notes, CEUR</span></div></li>
+      <li><div>Gunti, R. R., &amp; Rorissa, A. A Dual Convolutional Neural Networks and Regression Model Based Coral Reef Annotation and Localization.<span class="venue">CLEF 2022, Springer LNCS</span></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What I have not done</h2>
+    <div class="callout">
+      <p>No agent in this portfolio has had its decision quality measured against a human baseline. The verification-gate architecture is a design and has not been run.</p>
+      <p>What is demonstrated is the evaluation discipline, applied to systems I built myself &mdash; including publishing a determinism test whose negative control failed, rather than quietly deleting the control.</p>
+    </div>
+  </section>
+
+  <a class="back" href="../index.html">Full portfolio</a>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Written with AI assistance; the scientific claims, their classification and their limitations are mine.</p>
+  </div>
+</footer>
+
+</body>
+</html>

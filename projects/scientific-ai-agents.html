@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scientific AI Agents — Rohit Raj Gunti</title>
+<meta name="description" content="Design records for research workflows with explicit verification gates, separating idea generation from selection from execution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="topbar__name" href="../index.html">Rohit Raj Gunti</a>
+    <nav aria-label="Main">
+      <a href="../index.html#software">Software</a>
+      <a href="../index.html#case-studies">Case studies</a>
+      <a href="../index.html#investigations">Research</a>
+      <a href="../index.html#publications">Publications</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <div class="hero">
+    <h1>Scientific AI Agents</h1>
+    <p class="hero__lede">Research workflows built around the finding that generating an idea, choosing between ideas, and establishing that one works are three different capabilities, and that automated systems are worst at the second.</p>
+    <p class="meta-line">Stage E, research concept &nbsp;|&nbsp; Research area B &nbsp;|&nbsp; Nothing here has been run</p>
+  </div>
+
+  <section style="padding-top:0">
+    <h2 style="border-top:0; padding-top:0">The design premise</h2>
+    <p>Most agentic research systems are drawn as a loop: propose, critique, refine, repeat. The evidence does not support that shape. Across the studies in my evidence map, the same system that proposes is also the one that scores, and model scoring tracks expert judgement poorly enough that the loop can converge confidently on nothing. One benchmark (SoundnessBench, arXiv:2605.30329) put the mean false-positive rate for low-soundness proposals near three quarters under standard prompting.</p>
+    <p>So the architecture here is not a loop with a critic inside it. It is three stages with a gate between each, where a gate is something that can fail and stop the work.</p>
+  </section>
+
+  <section>
+    <h2>The three stages and their gates</h2>
+    <div class="scroll-x" role="region" aria-label="Scrollable table" tabindex="0">
+    <table class="data">
+      <thead><tr><th>Stage</th><th>Gate before the next stage</th><th>What the gate catches</th></tr></thead>
+      <tbody>
+        <tr><td>Generation</td><td>Provenance and overlap check</td><td>Proposals that restate prior work; uncited borrowing; fabricated references</td></tr>
+        <tr><td>Selection</td><td>Human scientific review, not model scoring</td><td>Fluent proposals with no decisive experiment, missing baseline, or infeasible data requirement</td></tr>
+        <tr><td>Execution</td><td>Pre-registered pilot with a stop criterion</td><td>Work that cannot falsify anything; results read favourably after the fact</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The gate at selection is deliberately not automated. That is the design's central claim and also the thing that makes it less impressive as a demonstration, which is a reasonable trade.</p>
+  </section>
+
+  <section>
+    <h2>Status of each component</h2>
+
+    <div class="claim">
+      <div class="claim__status">Proposed method</div>
+      <div class="claim__body">
+        <p><strong>The lifecycle architecture.</strong> Designed, documented as decision records giving what each gate catches, what it costs and what it misses. Not implemented.</p>
+      </div>
+    </div>
+
+    <div class="claim">
+      <div class="claim__status">Proposed method</div>
+      <div class="claim__body">
+        <p><strong>Citation-verification gate.</strong> The one component small enough to build and test honestly: check each generated claim against the sources actually retrieved, and fail the claim when no retrieved source supports it. Testable against planted errors, which is what would move this project from concept to working prototype. Not yet built.</p>
+      </div>
+    </div>
+
+    <div class="claim">
+      <div class="claim__status">Proposed method</div>
+      <div class="claim__body">
+        <p><strong>Falsification protocol for the gates themselves.</strong> A gate that has never been tested against deliberate errors has not been shown to catch anything. The protocol specifies planting known-bad proposals and measuring what passes.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section>
+    <h2>Why this is published at stage E at all</h2>
+    <p>Because a design record showing which safeguards were considered, which were rejected and why, is itself evidence of judgement, and because labelling it stage E costs nothing while mislabelling it would cost everything. A reader can disagree with the gate placement; they cannot accuse the page of overstating what exists.</p>
+  </section>
+
+  <a class="back" href="../index.html">Back to all projects</a>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Written with AI assistance; the scientific claims, their classification and their limitations are mine.</p>
+  </div>
+</footer>
+
+</body>
+</html>

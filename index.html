@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohit Raj Gunti — Scientific AI &amp; Molecular Simulation Researcher</title>
+<meta name="description" content="Research software for molecular simulation, scientific AI agents, and computational chemistry methodology. PhD in Information Science and AI; research scientist in chemistry at SMU.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="topbar__name" href="index.html">Rohit Raj Gunti</a>
+    <nav aria-label="Main">
+      <a href="#software">Software</a>
+      <a href="#case-studies">Case studies</a>
+      <a href="#investigations">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="wrap">
+
+  <div class="hero">
+    <h1>Scientific AI and molecular simulation research</h1>
+    <p class="hero__lede">I build the research software that molecular simulation runs on &mdash; a simulation and analysis engine, agent-driven OpenMM pipelines, and a Gradio research environment on SLURM clusters &mdash; and I investigate the computational chemistry methods that software has to get right.</p>
+    <p class="hero__lede" style="font-size:17px; color:var(--muted); max-width:64ch">My doctorate is in Information Science and AI, and my published work is in machine learning and the evaluation of generative language models. Evaluation design is what I bring to simulation: benchmarks against named references, and a catalogue of the ways a simulation fails silently while still producing output.</p>
+  </div>
+
+  <dl class="facts">
+    <div>
+      <dt>Position</dt>
+      <dd>Research scientist, Department of Chemistry, SMU</dd>
+    </div>
+    <div>
+      <dt>Doctorate</dt>
+      <dd>Information Science &amp; AI, UT&nbsp;Knoxville, 2026</dd>
+    </div>
+    <div>
+      <dt>Peer-reviewed</dt>
+      <dd>5 publications, ML and LLM evaluation</dd>
+    </div>
+    <div>
+      <dt>Executable evidence</dt>
+      <dd><a href="projects/e1-reference-validation.html">OpenMM&ndash;AMBER validation, 18/18 terms</a></dd>
+    </div>
+  </dl>
+
+  <section style="padding-top:0" aria-labelledby="paths-heading">
+    <h2 id="paths-heading" style="border-top:0; padding-top:0">For recruiters</h2>
+    <p class="section__note">The same work, organised three ways. Each page is one screen.</p>
+    <div class="paths">
+      <a class="path" href="for/drug-discovery.html">
+        <strong>Drug discovery &amp; computational chemistry</strong>
+        <span>Molecular simulation, protein&ndash;ligand systems, OpenMM, QM/MM, scientific ML</span>
+      </a>
+      <a class="path" href="for/scientific-ai.html">
+        <strong>Scientific AI &amp; agentic AI</strong>
+        <span>LLM evaluation, research agents, evidence synthesis, verification gates</span>
+      </a>
+      <a class="path" href="for/research-software.html">
+        <strong>Research software &amp; HPC</strong>
+        <span>Python, SLURM, reproducibility, checkpointing, numerical validation, testing</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="software">
+    <h2>Current professional research</h2>
+    <p class="section__note">What I build in my role at SMU, described at the level of responsibility and technology. The systems themselves are institutional and are not published here.</p>
+    
+    
+
+    <!-- Tier A: what I do, in the terms anyone describes their job. No internal architecture,
+         no project names, no counts, no screenshots. -->
+    <div class="cards">
+      <div class="card">
+        <p class="card__status"><span class="status status--building">Ongoing, in my role</span></p>
+        <h3>Molecular simulation and analysis platform</h3>
+        <p class="card__role">Python, OpenMM &middot; design and implementation</p>
+        <p class="card__body">I design and build the software that runs and analyses molecular dynamics for the group: system preparation, simulation workflows, trajectory analysis, and the validation and reproducibility machinery around them.</p>
+        <p class="card__limit">Institutional software. Not published, and not scientifically validated.</p>
+      </div>
+
+      <div class="card">
+        <p class="card__status"><span class="status status--building">Ongoing, in my role</span></p>
+        <h3>Agent-driven simulation pipelines</h3>
+        <p class="card__role">Python, LLM tool use &middot; design and implementation</p>
+        <p class="card__body">I build pipelines in which a language model drives a real simulation workflow end to end, with human approval required before any consequential action and automated reporting of what was run.</p>
+        <p class="card__limit">Institutional software. Agent decision quality unmeasured.</p>
+      </div>
+
+      <div class="card">
+        <p class="card__status"><span class="status status--building">Ongoing, in my role</span></p>
+        <h3>Research computing environment on HPC</h3>
+        <p class="card__role">Gradio, SLURM &middot; design and implementation</p>
+        <p class="card__body">I build the interface researchers use to submit, monitor and manage simulation work on a SLURM cluster, including the authorisation and environment-integrity checks that run before anything is submitted.</p>
+        <p class="card__limit">Institutional software. Not published.</p>
+      </div>
+
+      <div class="card">
+        <p class="card__status"><span class="status status--proposed">Proposed &middot; not run</span></p>
+        <h3><a href="projects/scientific-ai-agents.html">Verification gates for research workflows</a></h3>
+        <p class="card__role">Architecture &middot; my own design</p>
+        <p class="card__body">An architecture separating idea generation from selection from validation, on the evidence that these are different capabilities and that model self-assessment does not track expert judgement.</p>
+        <p class="card__limit">Design stage. Nothing here has been executed.</p>
+      </div>
+    </div>
+
+    <!-- Tier B: full project pages. Requires research-office confirmation of code ownership. -->
+    
+  </section>
+
+  <section id="case-studies">
+    <h2>Executed computational case study</h2>
+    <p class="section__note">Run end to end, with the inputs, the code, the numbers and the trajectory available to inspect. Reproducible in seconds on a laptop.</p>
+
+    <div class="cards" style="grid-template-columns:1fr">
+      <div class="card">
+        <p class="card__status"><span class="status status--executed">Executed &amp; reproducible</span></p>
+        <h3><a href="projects/e1-reference-validation.html">T4 lysozyme L99A &ndash; p-xylene: cross-implementation energy validation, molecular dynamics and trajectory analysis</a></h3>
+        <p class="card__role">OpenMM 8.6.1 against AMBER 9 sander &middot; OBC generalised Born implicit solvent</p>
+        <p class="card__body">OpenMM reproduces published AMBER sander potential energies across complex, receptor and isolated ligand &mdash; <strong>18 of 18 term comparisons within tolerances declared in advance</strong>, with the derived difference E(complex)&nbsp;&minus;&nbsp;E(receptor)&nbsp;&minus;&nbsp;E(ligand) agreeing to 0.0003&nbsp;kcal/mol. Two configuration mismatches were diagnosed and fixed along the way, and the diagnosis is the part worth reading.</p>
+        <p class="card__body">Followed by 10&nbsp;ps of Langevin dynamics with trajectory analysis and a checkpoint reproducibility test. The thermostat reproduces the canonical fluctuation width predicted by equipartition to 0.7&nbsp;%; a resumed run continues the same trajectory in positions <em>and</em> velocities, while restoring the same state without the integrator's internal state diverges.</p>
+        <p class="card__limit">A validation of the energy function and the software, not of the force field and not of binding. 10&nbsp;ps supports no affinity claim.</p>
+      </div>
+    </div>
+
+    <p class="lede-sans" style="margin-top:16px">This was built and run as standalone scripts calling OpenMM directly. <strong>No stage of it passed through any of the systems I build at work</strong>, and it is not presented as evidence for them. What it does supply is a specification: it is the benchmark those systems would need to run to become validated rather than merely evaluated.</p>
+    
+  </section>
+
+  <section id="investigations">
+    <h2>Scientific research investigations</h2>
+    <p class="section__note">Methodological research from published sources, with hypotheses stated so they could be falsified. No experimental results; where a question is open, the page says so.</p>
+
+    <div class="cards">
+      <div class="card">
+        <p class="card__status"><span class="status status--literature">Literature-based</span></p>
+        <h3><a href="projects/protein-dynamics-ml.html">Protein dynamics and stochastic modelling</a></h3>
+        <p class="card__role">Coarse-grained dynamics, memory effects, Markov state models</p>
+        <p class="card__body">A method lineage map and comparison matrix across elastic network models, Markov state models and generalised Langevin approaches, with hypothesis cards carrying decidable falsification criteria.</p>
+        <p class="card__limit">Cards marked not run. No simulation behind them.</p>
+      </div>
+
+      <div class="card">
+        <p class="card__status"><span class="status status--literature">Literature-based</span></p>
+        <h3><a href="projects/alphafold-protein-structure.html">AlphaFold and AI protein structure</a></h3>
+        <p class="card__role">Architecture reading &middot; structure prediction and its limits</p>
+        <p class="card__body">An annotated reading of the AlphaFold2 architecture &mdash; the Evoformer, triangle operations, Invariant Point Attention and the FAPE loss &mdash; and what the confidence measures do and do not license, particularly for dynamics and for ligand-binding conformations.</p>
+        <p class="card__limit">A reading of published work, not a reimplementation.</p>
+      </div>
+
+      
+
+      <div class="card">
+        <p class="card__status"><span class="status status--held">Ongoing, in my role</span></p>
+        <h3>Biomedical research knowledge management</h3>
+        <p class="card__role">Structured records for biomedical literature &middot; schema and provenance design</p>
+        <p class="card__body">Designing record schemas, provenance tracking and retrieval for biomedical research literature, so that a claim in a knowledge base carries the evidence it rests on. This is the part of my Information Science training that transfers most directly into laboratory research.</p>
+        <p class="card__limit">Institutional work. Not published here.</p>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <section id="publications">
+    <h2>Publications</h2>
+    <p class="section__note">Peer-reviewed work in machine learning, information retrieval and the evaluation of generative language models.</p>
+    <ol class="pubs">
+      <li><div>Gunti, R., &amp; Potnis, D. Proposing a minimal-coding methodology to customize large language models to automate services in information organizations.<span class="venue">Information Services and Use, 2026</span></div></li>
+      <li><div>Gunti, R. R., Dilinika, J. M. S., Ghanta, D., Galat, D., and others. Overview and Joint Report of the Voight-Kampff Task of the ELOQUENT 2026 Lab for Evaluating Generative Language Model Quality.<span class="venue">CLEF 2026 Working Notes. Accepted, in press</span></div></li>
+      <li><div>Gunti, R. R., &amp; Dilinika, J. M. S. Detecting User Stances on AI-Generated YouTube Content.<span class="venue">IEEE International Conference on Smart Computing and Systems Engineering, 2026</span></div></li>
+      <li><div>Gunti, R. R., &amp; Rorissa, A. A Dual of Stacked Attention Networks and VGG-16 Model-Based Visual Question Answering Evaluation.<span class="venue">CLEF 2023 Working Notes, CEUR</span></div></li>
+      <li><div>Gunti, R. R., &amp; Rorissa, A. A Dual Convolutional Neural Networks and Regression Model Based Coral Reef Annotation and Localization.<span class="venue">CLEF 2022, Springer LNCS</span></div></li>
+    </ol>
+    
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I am a research scientist in the Department of Chemistry at Southern Methodist University, working on the computational infrastructure that molecular simulation research depends on. My doctorate, completed in 2026 at the University of Tennessee, Knoxville, is in Information Science, and my published work is in machine learning and the evaluation of generative language models.</p>
+    <p>That combination is the point rather than a gap to apologise for. Evaluation design is the part of AI for science that most often goes missing, and it is what I bring to simulation software: benchmarks with named references, adversarial tests of the safeguards, catalogued failure classes, and a readiness assessment that says plainly what the software is not ready for.</p>
+    <p class="meta-line" style="margin-top:26px">Contact: <a href="mailto:rgunti@smu.edu">rgunti@smu.edu</a> &nbsp; <a href="https://github.com/grohitraj4">github.com/grohitraj4</a> &nbsp; <a href="https://huggingface.co/grohitraj">huggingface.co/grohitraj</a></p>
+  </section>
+
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Every claim on this site carries an evidence label, and every number names the artifact it came from. Where that artifact is not yet public, the claim says so rather than implying it can be checked. <a href="evidence.html">How claims are labelled</a>.</p>
+    <p>Written with AI assistance; the scientific claims, their classification and their limitations are mine.</p>
+  </div>
+</footer>
+
+</body>
+</html>

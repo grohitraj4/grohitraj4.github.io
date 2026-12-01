@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlphaFold and AI protein structure — Rohit Raj Gunti</title>
+<meta name="description" content="An annotated reading of the AlphaFold2 architecture from the dynamics question: Evoformer, triangle operations, Invariant Point Attention, FAPE, and what the confidence measures license.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="topbar__name" href="../index.html">Rohit Raj Gunti</a>
+    <nav aria-label="Main">
+      <a href="../index.html#software">Software</a>
+      <a href="../index.html#case-studies">Case studies</a>
+      <a href="../index.html#investigations">Research</a>
+      <a href="../index.html#publications">Publications</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <div class="hero">
+    <h1>AlphaFold and AI protein structure</h1>
+    <p class="hero__lede">Structure prediction returns one pose with a confidence estimate. Function depends on motion between poses. This is a reading of where, inside the architecture, dynamical information could be &mdash; and the conclusion is mostly negative.</p>
+    <p class="meta-line"><span class="status status--literature">Literature-based</span> &nbsp; Architecture reading from published sources &nbsp;|&nbsp; No reimplementation, no experimental result</p>
+  </div>
+
+  <section style="padding-top:0">
+    <h2 style="border-top:0; padding-top:0">Why read an architecture rather than cite it</h2>
+    <p>Reading an abstract tells you what a model achieves. Reading the architecture tells you what it <em>represents</em>, and those are different questions. The question here is narrow and answerable: if you wanted to condition a dynamics model on internal representations from a structure-prediction network, is there anything in there worth conditioning on?</p>
+    <p>Answering it requires knowing which tensors exist, what operations run on them, and what the loss actually rewards. That is why this exists as a reading rather than a citation.</p>
+  </section>
+
+  <section>
+    <h2>What the reading covers</h2>
+
+    <div class="claim">
+      <div class="claim__status claim__status--lit">Literature-derived</div>
+      <div class="claim__body">
+        <p><strong>The two representations.</strong> Everything in the trunk operates on a multiple-sequence-alignment representation and a pair representation. The pair representation is where residue&ndash;residue relationships live, and it is the only plausible home for anything resembling a flexibility signal.</p>
+      </div>
+    </div>
+
+    <div class="claim">
+      <div class="claim__status claim__status--lit">Literature-derived</div>
+      <div class="claim__body">
+        <p><strong>The Evoformer, and why the triangle operations matter.</strong> The triangular multiplicative updates and triangular attention impose an approximate geometric consistency on the pair representation &mdash; roughly, that distances should obey the triangle inequality. This is the architectural choice that does the most work, and it is explicitly a mechanism for <em>converging on one consistent geometry</em>. That is the opposite of representing an ensemble.</p>
+      </div>
+    </div>
+
+    <div class="claim">
+      <div class="claim__status claim__status--lit">Literature-derived</div>
+      <div class="claim__body">
+        <p><strong>Invariant Point Attention and the FAPE loss.</strong> IPA operates in local residue frames so the prediction is equivariant under global rotation and translation. The Frame-Aligned Point Error loss is computed in those local frames. Both are built to produce a single self-consistent structure, and the loss rewards exactly that.</p>
+      </div>
+    </div>
+
+    <div class="claim">
+      <div class="claim__status claim__status--lit">Literature-derived</div>
+      <div class="claim__body">
+        <p><strong>What pLDDT and PAE do and do not license.</strong> Per-residue confidence correlates with disorder, which is why it gets used as a flexibility proxy. But it is a measure of <em>predictive confidence</em>, not of physical fluctuation, and the two come apart in the cases that matter &mdash; a rigid region predicted from shallow alignments scores low; a genuinely mobile loop that is well represented in the training distribution can score high.</p>
+      </div>
+    </div>
+
+    <div class="claim">
+      <div class="claim__status claim__status--lit">Literature-derived</div>
+      <div class="claim__body">
+        <p><strong>Where the training signal rules dynamics out, and where it leaks back in.</strong> The target is a crystal structure, so nothing in the loss rewards representing motion. Dynamical information that <em>is</em> present arrives through the input alignments &mdash; coevolution across a family carries information about which contacts are conserved and which vary &mdash; rather than through anything the geometric machinery learns.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What the reading concludes</h2>
+    <div class="callout">
+      <p><strong>Dynamical information in this architecture is implicit, indirect, and concentrated in the inputs rather than in the learned geometry.</strong></p>
+      <p>The geometric machinery is built to converge on one self-consistent structure, and it does. The honest prior is that most of what such a representation &ldquo;knows&rdquo; about flexibility is already recoverable from per-residue confidence, secondary structure, burial, and an elastic network model built from the predicted structure itself.</p>
+    </div>
+    <p>That is why the associated hypothesis card is written as a probing study with deliberately hostile baselines rather than as an enthusiasm. The experiment is worth running because the prior might be wrong, and it is designed so that <strong>a null result is publishable</strong>. The falsifiable form: if learned representations carry no information about conformational flexibility beyond what confidence already provides, conditioning a dynamics model on them should produce no improvement over conditioning on confidence alone.</p>
+  </section>
+
+  <section>
+    <h2>What this does not establish</h2>
+    <div class="claim">
+      <div class="claim__status claim__status--open">Not established</div>
+      <div class="claim__body">
+        <p>Nothing here is an experimental result of mine. I have not reimplemented any component, run the model, or inspected activations. It is a reading of published descriptions, and architecture descriptions in papers compress engineering detail &mdash; specific claims should be checked against the supplementary methods before anyone relies on them.</p>
+      </div>
+    </div>
+    <div class="claim">
+      <div class="claim__status claim__status--open">Not established</div>
+      <div class="claim__body">
+        <p>This describes the <strong>AlphaFold2-generation architecture</strong>. Later systems in the lineage replace the structure module with a diffusion-based generative decoder and restructure the trunk. Those changes bear directly on the dynamics question and are <strong>not</strong> covered here &mdash; a diffusion decoder is a generative model over structures, which is a materially different answer to the ensemble question.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Related</h2>
+    <p class="lede-sans">The dynamics half of this question &mdash; what stochastic and coarse-grained models can represent about conformational transitions &mdash; is on the <a href="protein-dynamics-ml.html">protein dynamics and stochastic modelling</a> page. The two were written together and are separated here because they are answerable independently.</p>
+  </section>
+
+  <section>
+    <h2>Scope and ownership</h2>
+    <p>Built entirely from published literature. Research directions belonging to institutional projects, and any hypothesis developed inside them, are not disclosed here.</p>
+  </section>
+
+  <a class="back" href="../index.html">Back to all projects</a>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Written with AI assistance; the scientific claims, their classification and their limitations are mine.</p>
+  </div>
+</footer>
+
+</body>
+</html>

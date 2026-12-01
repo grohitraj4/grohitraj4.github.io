@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-Implementation Validation of Molecular Mechanics Energies — Rohit Raj Gunti</title>
+<meta name="description" content="OpenMM reproduces AMBER 9 sander potential energies for three protein-ligand benchmark systems after diagnosing two configuration mismatches. Executed, reproducible, with declared tolerances.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="topbar__name" href="../index.html">Rohit Raj Gunti</a>
+    <nav aria-label="Main">
+      <a href="../index.html#software">Software</a>
+      <a href="../index.html#case-studies">Case studies</a>
+      <a href="../index.html#investigations">Research</a>
+      <a href="../index.html#publications">Publications</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <div class="hero">
+    <h1>Cross-Implementation Validation of Molecular Mechanics Energies</h1>
+    <p class="hero__lede">Two independent molecular simulation codes, seventeen years apart, computing the same energy for the same protein–ligand complex. Getting them to agree took diagnosing two configuration mismatches that a naive comparison reports as a 1.3&nbsp;% error.</p>
+    <p class="meta-line">Executed 1 December 2026 &nbsp;|&nbsp; Three systems, 18 term comparisons, all within declared tolerance</p>
+  </div>
+
+  <section style="padding-top:0">
+    <h2 style="border-top:0; padding-top:0">Level 1 — Overview</h2>
+
+    <h3>The problem</h3>
+    <p>Molecular simulation software is trusted on the basis that it implements a published physical model. That trust is rarely tested directly. A test suite shows code does what its author specified; it cannot show the specification matches the model. The check that closes the gap is comparing against a different implementation, written by different people, and seeing whether the numbers agree.</p>
+
+    <h3>The approach</h3>
+    <p>I took a benchmark protein–ligand complex distributed with published AMBER parameters and the output of an AMBER 9 <code>sander</code> run performed in 2009, and computed the same energies with OpenMM 8.6.1 in 2026. Three systems were checked rather than one: the complex, the protein alone, and the isolated ligand.</p>
+
+    <h3>The result</h3>
+    <p>All 18 term-by-term comparisons fall within tolerances declared before the comparison was run. Total potential energy agrees to <strong>0.0035&nbsp;%</strong> on the 2,621-atom complex and to <strong>0.0003 kcal/mol</strong> on the 18-atom ligand — the system where a systematic error would have nowhere to hide.</p>
+
+    <h3>The technical contribution</h3>
+    <p>Not the agreement. The <strong>diagnosis</strong>. The first comparison was off by 104 kcal/mol, and neither cause was a defect in either program: both are reasonable defaults that differ between the two codes. Finding them required decomposing the energy by term and reasoning about what each difference implied, and that is the transferable skill.</p>
+
+    <h3>Why it matters for drug discovery</h3>
+    <p>Structure-based design rests on energy functions. T4 lysozyme L99A is the model binding site on which binding free-energy methods are themselves validated. Before any affinity prediction means anything, the underlying energy must be the energy the model specifies — and this is how that is established rather than assumed.</p>
+  </section>
+
+  <section>
+    <h2>Level 2 — Technical</h2>
+
+    <h3>Benchmark system</h3>
+    <p>T4 lysozyme L99A in complex with p-xylene. 2,621 atoms, 163 residues. The ligand was confirmed from its force-field atom typing — six aromatic carbons, two sp³ carbons, four aromatic and six aliphatic hydrogens, which is C₈H₁₀. No cofactors, no metals, nothing removed to make it run.</p>
+    <p>The complex, its parameters and the reference outputs ship with the <code>openmmtools</code> package under the MIT licence. They were built with LEaP using the ff96 protein force field and GAFF for the ligand, with mbondi2 radii. <strong>I generated none of them</strong>, which is the point: the reference is genuinely external.</p>
+
+    <h3>Configurations compared</h3>
+    <div class="scroll-x" role="region" aria-label="Scrollable table" tabindex="0">
+    <table class="data">
+      <thead><tr><th>Setting</th><th>AMBER 9 sander (2009)</th><th>OpenMM 8.6.1 (2026)</th></tr></thead>
+      <tbody>
+        <tr><td>Implicit solvent</td><td><code>igb=2</code> (OBC I)</td><td><code>implicitSolvent=OBC1</code></td></tr>
+        <tr><td>Nonpolar term</td><td><code>gbsa=0</code> — none</td><td><code>gbsaModel=None</code></td></tr>
+        <tr><td>Force evaluation</td><td><code>ntf=2</code> — bonds to H omitted</td><td><code>constraints=HBonds</code></td></tr>
+        <tr><td>Cutoff</td><td><code>cut=rgbmax=999</code></td><td><code>nonbondedMethod=NoCutoff</code></td></tr>
+        <tr><td>Dielectrics</td><td>solute 1.0, solvent 78.5</td><td>same</td></tr>
+        <tr><td>Precision</td><td>double</td><td>Reference platform, double</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>The initial discrepancy, and the debugging</h3>
+    <p>A first comparison with library defaults disagreed by 104.47 kcal/mol — 1.29&nbsp;% of the total. That magnitude looks like a bug, so the first instinct is to suspect the newer code. Decomposing by force group instead showed where the difference actually sat.</p>
+
+    <div class="scroll-x" role="region" aria-label="Scrollable table" tabindex="0">
+    <table class="data">
+      <thead><tr><th>Step</th><th>Residual on the complex</th><th>What it revealed</th></tr></thead>
+      <tbody>
+        <tr><td>Library defaults</td><td class="num">104.47 kcal/mol</td><td>The generalised Born term was off by ~99 kcal/mol; everything else was close</td></tr>
+        <tr><td>Surface-area term removed</td><td class="num">5.41 kcal/mol</td><td>The residual moved entirely into the <em>bond</em> term, which is a closed-form sum and should be exact</td></tr>
+        <tr><td>Bonds to hydrogen constrained</td><td class="num">0.28 kcal/mol</td><td>Bonds and angles now agree exactly</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p><strong>First cause.</strong> Generalised Born describes the polar part of solvation. The nonpolar part — cavity formation and solute–solvent dispersion — is usually approximated separately as a term proportional to solvent-accessible surface area. OpenMM's Amber reader adds one by default; the reference ran with none. Comparing totals across that difference compares two different energy functions.</p>
+
+    <p><strong>Second cause.</strong> AMBER separates two controls that are easy to conflate. <code>ntc</code> selects which bonds SHAKE holds rigid during dynamics; <code>ntf</code> selects which interactions are evaluated at all. The reference ran <code>ntf=2</code>, omitting bonds to hydrogen from the energy entirely, because a rigidly constrained bond contributes a constant the integrator does not need.</p>
+
+    <p>That reading is <strong>verified structurally rather than asserted</strong>. The AMBER topology records 1,323 bonds containing hydrogen and 1,318 not containing hydrogen. Under <code>constraints=HBonds</code>, OpenMM's harmonic bond force contains exactly 1,318 terms. The counting consequence matches the documented meaning.</p>
+
+    <div class="callout">
+      <p><strong>Neither finding generalises.</strong> These are properties of this sander input and this reader call, not of AMBER or OpenMM in general. Both defaults are reasonable in their own context, and neither program is wrong.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The simulation, and what 10 picoseconds can support</h2>
+    <p class="section__note">A second stage ran the validated energy function as dynamics. Reported here because the limits are as informative as the results.</p>
+
+    <img src="../assets/img/E1_trajectory_observables.png" alt="Four panels from the executed 10 picosecond trajectory. Protein backbone RMSD rises from zero and is still climbing at 10 picoseconds, reaching about 1 angstrom. Ligand RMSD in the protein frame fluctuates between 0.3 and 1.3 angstroms with no drift. Per-residue alpha-carbon RMSF is elevated at the termini and in a loop near residues 35 to 50, and near 0.4 angstroms in the core. Protein-ligand heavy-atom contacts fluctuate between 11 and 29 with no systematic loss." style="width:100%; height:auto; border:1px solid var(--rule-strong); border-radius:3px; margin:0 0 10px">
+    <p class="lede-sans" style="margin-bottom:28px">Real data from the executed run. 100 frames at 0.1 ps.</p>
+
+    <h3>What ran</h3>
+    <p>10.0 ps of production after 2.5 ps equilibration, LangevinMiddle integrator at 2 fs with bonds to hydrogen constrained, 300 K, 1 ps&#8315;&#185; friction. Throughput 0.229 ns/day: the generalised Born force runs without a cutoff and is O(N&#178;), which is the cost of simulating <em>exactly</em> the energy function validated above rather than a faster approximation.</p>
+    <p>Mean temperature 297.6 K against a 300 K target, with a <em>sample standard deviation of the instantaneous temperature</em> of 5.17 K. That figure is a width, not an uncertainty in the mean &mdash; the standard error is 0.52 K &mdash; and the distinction matters, because the width is the quantity that can be checked against theory. Equipartition fixes it: with 6,537 degrees of freedom after constraints, &sigma;<sub>T</sub>/&#10216;T&#10217; = &#8730;(2/N<sub>df</sub>) predicts <strong>5.21 K</strong> against <strong>5.17 K</strong> observed, a ratio of 0.993. The thermostat reproduces the canonical <em>width</em>, which is a stronger statement than a stable mean.</p>
+    <p>Potential energy was quantified rather than eyeballed: the regression slope over the production run is <strong>+1.70 &#177; 3.86 kJ&#183;mol&#8315;&#185;&#183;ps&#8315;&#185;</strong>, t = +0.44, not significantly different from zero. Note what this is <em>not</em>: Langevin dynamics exchanges energy with a thermostat by construction, so total energy is not conserved and conservation is not the applicable check. That is an NVE diagnostic. All coordinates remained finite.</p>
+
+    <h3>Checkpoint determinism</h3>
+    <div class="claim">
+      <div class="claim__status claim__status--verified">Verified result</div>
+      <div class="claim__body">
+        <p><strong>A run resumed from a checkpoint reproduces the original trajectory&rsquo;s positions <em>and velocities</em> exactly</strong> &mdash; 0.000 &times; 10&#8304; in both, against a threshold of 10&#8315;&#8310;. <strong>Restoring the same positions and velocities <em>without</em> the checkpoint&rsquo;s integrator state diverges</strong> over the same segment, by 9.4 &times; 10&#8315;&#178; nm.</p>
+        <p>The claim is not &ldquo;it can be restarted&rdquo; but &ldquo;a resumed run continues <em>the same</em> trajectory&rdquo;. Scope: same platform, same version. Portability is a different question and was not tested.</p>
+      </div>
+    </div>
+
+    <h4>Why this took three attempts, which is the part worth reading</h4>
+    <p>The first version of this test compared <em>positions only</em>, found zero, and the write-up concluded that the checkpoint &ldquo;restores the full integrator state including the random stream.&rdquo; That was an inference from one observable, and the test had <strong>no negative control</strong> &mdash; so a passing result could not distinguish a deterministic checkpoint from a comparison incapable of detecting divergence.</p>
+
+    <p>Two attempts at a control both failed. Setting a different random seed <em>before</em> loading returned exactly zero: <code>loadCheckpoint</code> restores the random state from the checkpoint and overrides the seed, so no different stream was ever created. Setting it <em>after</em> loading and reinitialising the context returned exactly zero too. Both controls produced the same number as the positive test, which means neither measured anything.</p>
+
+    <p>The control that worked stopped trying to change a seed. OpenMM can also serialise a <code>State</code> &mdash; positions, velocities and box vectors, and <em>no</em> integrator state. Restoring the same instant both ways gives a clean difference:</p>
+
+    <div class="scroll-x" role="region" aria-label="Scrollable table" tabindex="0">
+    <table class="data">
+      <thead><tr><th>Restored from</th><th>Before stepping</th><th>After the same segment</th></tr></thead>
+      <tbody>
+        <tr><td>Checkpoint</td><td>&mdash;</td><td><strong>0.000 &times; 10&#8304; nm</strong></td></tr>
+        <tr><td>Serialised state</td><td>0.000 &times; 10&#8304; nm, 0.000 &times; 10&#8304; nm&#183;ps&#8315;&#185;</td><td><strong>9.411 &times; 10&#8315;&#178; nm</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="claim">
+      <div class="claim__status claim__status--verified">Verified result</div>
+      <div class="claim__body">
+        <p>Both paths begin from an identical dynamical state, so the divergence cannot be serialisation precision. The only difference between them is integrator state &mdash; so its effect is <em>measured by difference</em> rather than inferred. The random number state itself is still never read; OpenMM does not expose it through the public API, and the claim is worded to say so.</p>
+        <p>The two failed controls are kept in the script and in the record. They are the reason the working one is designed the way it is, and a test whose negative control has been quietly deleted is indistinguishable from one that never had it.</p>
+      </div>
+    </div>
+
+    <h3>The system is the system it claims to be</h3>
+    <div class="claim">
+      <div class="claim__status claim__status--verified">Verified result</div>
+      <div class="claim__body">
+        <p>The ligand's six closest contacts, by mean minimum heavy-atom distance, are <strong>Ala99, Val111, Leu118, Leu121, Phe153 and Met102</strong> &mdash; the residues lining the engineered hydrophobic cavity of T4 lysozyme L99A. The closest of all is Ala99, the mutation site that creates the cavity. The local sequence confirms it: Arg95-Arg96-Ala97-Ala98-<strong>Ala99</strong>-Ile100-Asn101-Met102, alanine where wild-type has leucine.</p>
+        <p>This is the cross-check that would have caught a mis-placed ligand, a mismatched topology or the wrong pocket. It is substantially a property of the starting structure rather than a result of the dynamics, and it is reported as a sanity check, not a discovery.</p>
+      </div>
+    </div>
+
+    <h3>What 10 ps cannot support</h3>
+    <div class="claim">
+      <div class="claim__status claim__status--open">Not established</div>
+      <div class="claim__body">
+        <p><strong>Equilibrium sampling.</strong> Backbone RMSD rises steeply for about 2 ps and is <em>still climbing at 10 ps</em>. It has not plateaued &mdash; and an RMSD plateau would not have been evidence of equilibration anyway. Protein correlation times are three to nine orders of magnitude longer than this trajectory.</p>
+        <p><strong>Binding stability.</strong> The ligand stayed in the cavity, with a centre-of-mass displacement under 1.2 &#197;. A compound with no affinity would also stay put for 10 ps.</p>
+        <p><strong>Converged flexibility.</strong> The RMSF profile is physically sensible &mdash; termini and one loop elevated, core near 0.4 &#197; &mdash; but at this length it reflects local relaxation, not converged dynamics.</p>
+        <p>This stage validates software and workflow. The full accounting is in the scientific validation report.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Level 3 &mdash; Scientific detail</h2>
+
+    <h3>The energy function</h3>
+    <p>Both codes evaluate the same additive molecular mechanics potential: harmonic bonds and angles, a cosine series for torsions, and pairwise Lennard-Jones and Coulomb terms, with 1–4 interactions scaled by the AMBER conventions <code>scnb=2.0</code> and <code>scee=1.2</code>.</p>
+    <pre style="overflow-x:auto; background:var(--surface); border:1px solid var(--rule-strong); border-radius:3px; padding:14px; font-family:var(--mono); font-size:12.5px"><code>U = Σ_bonds   k_b (r − r₀)²
+  + Σ_angles  k_θ (θ − θ₀)²
+  + Σ_torsions Σ_n (Vₙ/2)[1 + cos(nφ − γ)]
+  + Σ_{i&lt;j}   4ε_ij[(σ_ij/r_ij)¹² − (σ_ij/r_ij)⁶] + q_i q_j / (4πε₀ r_ij)</code></pre>
+    <p>Solvation is added as a generalised Born polar term, with the pair function and effective radii of the OBC I model:</p>
+    <pre style="overflow-x:auto; background:var(--surface); border:1px solid var(--rule-strong); border-radius:3px; padding:14px; font-family:var(--mono); font-size:12.5px"><code>ΔG_pol = −½ (1/ε_in − 1/ε_out) Σ_{i,j} q_i q_j / f_GB(r_ij, R_i, R_j)
+
+f_GB = [ r_ij² + R_i R_j exp(−r_ij² / 4 R_i R_j) ]^{1/2}</code></pre>
+    <p>The reference output printed its OBC parameters — α = 0.8, β = 0, γ = 2.909125 — which identify OBC I specifically rather than OBC II. Intrinsic radii are the mbondi2 set.</p>
+    <p><strong>Physical assumptions carried by this model:</strong> solvent as a structureless continuum of uniform dielectric; a fixed-charge, non-polarisable solute; additive pairwise interactions; and no explicit water, hence no solvent-mediated hydrogen bonding and no pressure or density.</p>
+
+    <h3>Results, all three systems</h3>
+    <p class="section__note">All values kcal/mol. Tolerances declared before the comparison, each with a written rationale in the script. Absolute differences are given because relative differences are not meaningful for terms near zero.</p>
+
+    <div class="scroll-x" role="region" aria-label="Scrollable table" tabindex="0">
+    <table class="data">
+      <thead><tr><th>System / term</th><th>OpenMM 8.6.1</th><th>sander, AMBER 9</th><th>Difference</th><th>Tolerance</th></tr></thead>
+      <tbody>
+        <tr><td colspan="5"><strong>Complex — 2,621 atoms</strong></td></tr>
+        <tr><td>Bonds (H constrained)</td><td class="num">99.5327</td><td class="num">99.5327</td><td class="num">−0.0000</td><td class="num">0.01</td></tr>
+        <tr><td>Angles</td><td class="num">256.8987</td><td class="num">256.8987</td><td class="num">−0.0000</td><td class="num">0.01</td></tr>
+        <tr><td>Torsions</td><td class="num">750.1771</td><td class="num">750.1770</td><td class="num">+0.0001</td><td class="num">0.01</td></tr>
+        <tr><td>Nonbonded and 1–4</td><td class="num">−6662.5281</td><td class="num">−6662.3309</td><td class="num">−0.1972</td><td class="num">0.50</td></tr>
+        <tr><td>Generalised Born</td><td class="num">−2525.7494</td><td class="num">−2525.6615</td><td class="num">−0.0879</td><td class="num">0.50</td></tr>
+        <tr><td><strong>Total</strong></td><td class="num">−8081.6689</td><td class="num">−8081.3841</td><td class="num">−0.2848</td><td class="num">1.00</td></tr>
+        <tr><td colspan="5"><strong>Receptor alone — 2,603 atoms</strong></td></tr>
+        <tr><td>Bonds (H constrained)</td><td class="num">100.5792</td><td class="num">100.5792</td><td class="num">+0.0000</td><td class="num">0.01</td></tr>
+        <tr><td>Angles</td><td class="num">254.6516</td><td class="num">254.6516</td><td class="num">+0.0000</td><td class="num">0.01</td></tr>
+        <tr><td>Torsions</td><td class="num">748.6364</td><td class="num">748.6363</td><td class="num">+0.0001</td><td class="num">0.01</td></tr>
+        <tr><td>Nonbonded and 1–4</td><td class="num">−6655.3474</td><td class="num">−6655.1502</td><td class="num">−0.1972</td><td class="num">0.50</td></tr>
+        <tr><td>Generalised Born</td><td class="num">−2523.4831</td><td class="num">−2523.3953</td><td class="num">−0.0878</td><td class="num">0.50</td></tr>
+        <tr><td><strong>Total</strong></td><td class="num">−8074.9632</td><td class="num">−8074.6784</td><td class="num">−0.2848</td><td class="num">1.00</td></tr>
+        <tr><td colspan="5"><strong>Ligand alone — 18 atoms</strong></td></tr>
+        <tr><td>Bonds (H constrained)</td><td class="num">0.2231</td><td class="num">0.2231</td><td class="num">−0.0000</td><td class="num">0.01</td></tr>
+        <tr><td>Angles</td><td class="num">0.0842</td><td class="num">0.0842</td><td class="num">−0.0000</td><td class="num">0.01</td></tr>
+        <tr><td>Torsions</td><td class="num">0.0018</td><td class="num">0.0018</td><td class="num">+0.0000</td><td class="num">0.01</td></tr>
+        <tr><td>Nonbonded and 1–4</td><td class="num">−0.7493</td><td class="num">−0.7492</td><td class="num">−0.0001</td><td class="num">0.50</td></tr>
+        <tr><td>Generalised Born</td><td class="num">−3.9140</td><td class="num">−3.9138</td><td class="num">−0.0002</td><td class="num">0.50</td></tr>
+        <tr><td><strong>Total</strong></td><td class="num">−4.3542</td><td class="num">−4.3539</td><td class="num">−0.0003</td><td class="num">1.00</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Why three systems, and what the pattern shows</h3>
+    <p>A single configuration cannot distinguish genuine agreement from errors that happen to cancel. Three points make that case:</p>
+    <p><strong>The ligand is the sharpest test.</strong> At 18 atoms the total is −4.35 kcal/mol and every term is individually legible. Agreement to 0.0003 kcal/mol means no systematic error is hiding inside a large total. Note also that on this system the default surface-area term alone was worth +4.12 kcal/mol against a −4.35 total — it nearly cancelled the entire energy. On the complex the same term is proportionally invisible. <em>A small system exposes what a large one hides.</em></p>
+    <p><strong>The residuals are systematic, not random.</strong> The nonbonded residual is −0.1972 for both the complex and the receptor, and the total residual is −0.2848 for both. Two systems differing by 18 atoms share an identical residual to four decimal places, which points to summation-order and discretisation differences in the protein portion rather than to drift.</p>
+    <p><strong>The derived difference agrees better than the totals.</strong> E(complex) − E(receptor) − E(ligand) differs between the two codes by 0.0003 kcal/mol, an order of magnitude better than any individual total, confirming the residuals cancel. <em>This quantity is not an interaction or binding energy</em> — the three geometries are independently minimised — it is a consistency check and nothing more.</p>
+
+    <h3>Tolerances and their justification</h3>
+    <div class="scroll-x" role="region" aria-label="Scrollable table" tabindex="0">
+    <table class="data">
+      <thead><tr><th>Term</th><th>Tolerance</th><th>Reasoning, fixed before the comparison</th></tr></thead>
+      <tbody>
+        <tr><td>Bonds, angles, torsions</td><td class="num">0.01</td><td>Closed-form sums over identical parameters. Agreement should be limited only by the four-decimal precision of the printed reference</td></tr>
+        <tr><td>Nonbonded and 1–4</td><td class="num">0.50</td><td>Exact pairwise sums with no cutoff in both codes, differing in summation order and in how 1–4 scaling is folded in; accumulation over millions of pairs</td></tr>
+        <tr><td>Generalised Born</td><td class="num">0.50</td><td>Same functional form, but the effective-radius integral is discretised differently between implementations</td></tr>
+        <tr><td>Total</td><td class="num">1.00</td><td>Dominated by the two loosest terms above</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="lede-sans">These are absolute bounds and deliberately not scaled to system size: a tolerance that grows with the total would let a large system conceal an error the ligand exposes.</p>
+
+    <h3>What this does not establish</h3>
+    <p><strong>Not that the force field is physically correct.</strong> Two implementations agreeing shows they implement the same model, not that the model describes reality.</p>
+    <p><strong>Not MD validation.</strong> Energy agreement at a fixed configuration says nothing about integration, thermostatting or sampling. Those are separate claims requiring separate evidence.</p>
+    <p><strong>Not anything about binding.</strong> No free energy was computed and none could be from this experiment.</p>
+    <p><strong>Not a statement about AMBER or OpenMM generally.</strong> Two specific configurations were reconciled.</p>
+    <p><strong>Implicit solvent throughout.</strong> No explicit water, no pressure, no density, no solvent-mediated contacts, and generalised Born is known to shift the balance of polar interactions.</p>
+
+    <h3>Failed attempts, kept deliberately</h3>
+    <p>The 104 kcal/mol and 5.41 kcal/mol comparisons are reported above rather than quietly dropped. They are the evidence that the two configuration mismatches matter, and the record of how the final number was reached. The validation script recomputes both the uncorrected and the corrected comparison on every run, so the failure path cannot silently disappear from the record.</p>
+    <p>One further decision worth recording: the first attempt at the dynamics stage used an unbounded energy minimisation, which on a no-cutoff generalised Born system cost more wall time than the production run it preceded. It was stopped and restarted from the already-minimised reference coordinates with a bounded relaxation. That is a change of computational approach, not of the scientific model — the energy function was left exactly as validated.</p>
+
+    <h3>Reproduce</h3>
+    <p class="lede-sans">No network access required. The systems, parameters and reference outputs all ship inside the package.</p>
+    <pre style="overflow-x:auto; background:var(--surface); border:1px solid var(--rule-strong); border-radius:3px; padding:14px; font-family:var(--mono); font-size:13px"><code>pip install "openmm==8.6.1" "openmmtools==0.27.1" "mdtraj==1.11.2"
+python3 scripts/01_validate_reference_energy.py</code></pre>
+    <p class="lede-sans">Runs in seconds. Exits non-zero if any of the 18 comparisons falls outside its declared tolerance. Writes a machine-readable record carrying package versions, the SHA-256 of every input file, and both the uncorrected and corrected comparisons.</p>
+
+    <h3>Provenance</h3>
+    <p class="lede-sans">Benchmark system, AMBER parameters and sander reference outputs: distributed with <code>openmmtools</code>, MIT licence, redistribution permitted with attribution. Reference run: AMBER 9 sander, 25 June 2009. Neither the parameters nor the reference energies were produced by this portfolio.</p>
+  </section>
+
+  <a class="back" href="../index.html">Back to all projects</a>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>This experiment was designed and executed by an AI assistant under my direction, against constraints I set. The system, its parameters and the reference energies are third-party benchmark data. The contribution record in the private repository states exactly who did what.</p>
+  </div>
+</footer>
+
+</body>
+</html>

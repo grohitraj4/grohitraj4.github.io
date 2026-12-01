@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research software &amp; HPC — Rohit Raj Gunti</title>
+<meta name="description" content="Python, OpenMM, scientific software engineering, Gradio, SLURM, reproducibility, checkpointing, numerical validation, testing and workflow orchestration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="topbar__name" href="../index.html">Rohit Raj Gunti</a>
+    <nav aria-label="Main">
+      <a href="../index.html#software">Software</a>
+      <a href="../index.html#case-studies">Case studies</a>
+      <a href="../index.html#investigations">Research</a>
+      <a href="../index.html#publications">Publications</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <div class="hero">
+    <h1>Research software and HPC</h1>
+    <p class="hero__lede">I build scientific software that is tested, reproducible, and honest about what it has not established &mdash; and I treat numerical validation against an independent implementation as part of the engineering, not as someone else's problem.</p>
+    <p class="meta-line">Python, OpenMM, Gradio, SLURM &nbsp;|&nbsp; Research scientist, Chemistry, SMU &nbsp;|&nbsp; <a href="../index.html">Full portfolio</a></p>
+  </div>
+
+  <section style="padding-top:0">
+    <h2 style="border-top:0; padding-top:0">Start here: a numerical validation you can run</h2>
+    <p><a href="../projects/e1-reference-validation.html"><strong>Cross-implementation energy validation</strong></a> &mdash; four scripts, one command, no network, runs in seconds. It compares OpenMM against published AMBER sander reference values term by term across three systems, with <strong>tolerances declared before the run</strong> and justified by what each computation <em>is</em>: a closed-form bonded sum gets 0.01 kcal/mol; a pairwise sum over millions of pairs gets 0.5.</p>
+    <p>Two mismatches had to be found first. One was a default &mdash; OpenMM adds a surface-area term that the reference did not have. The other was a semantic difference between two AMBER switches that are routinely conflated. <strong>Both were diagnosed from the energy decomposition</strong>, which is the engineering point: without per-term comparison a 104 kcal/mol discrepancy is a mystery; with it, it is a two-step diagnosis.</p>
+  </section>
+
+  <section>
+    <h2>Engineering practices, and where each is demonstrated</h2>
+    <div class="scroll-x" role="region" aria-label="Scrollable table" tabindex="0">
+    <table class="data">
+      <thead><tr><th>Practice</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Checkpoint and restart semantics</strong>, tested with negative controls</td><td>E1 stage 4. A resumed run matches in positions <em>and</em> velocities; restoring the same state without integrator state diverges. Two controls failed before one worked, and the failures are published rather than deleted</td></tr>
+        <tr><td><strong>Restart safety</strong> &mdash; a resume across an ensemble-defining difference must be refused, while a benign difference must not be, or the safeguard gets bypassed</td><td>Built into the simulation systems I develop at SMU; institutional, not published</td></tr>
+        
+        <tr><td><strong>Unit-aware input validation</strong> that rejects ambiguous input rather than guessing</td><td>Built into the simulation systems I develop at SMU; institutional, not published</td></tr>
+        
+        <tr><td><strong>Structured QC with pass / warn / fail per check</strong> and machine-readable output</td><td>Built into the simulation systems I develop at SMU; institutional, not published</td></tr>
+        
+        <tr><td><strong>Independent-reader cross-check</strong> &mdash; a written topology re-read by a second library and verified</td><td>Built into the simulation systems I develop at SMU; institutional, not published. The <a href="../projects/e1-reference-validation.html">reference validation</a> is the public demonstration of the same principle, extended to energies</td></tr>
+        
+        <tr><td><strong>An executable publication gate</strong> &mdash; a dependency-free script checking documentation, schemas, links, safety patterns and every recorded numerical tolerance, with a self-test that plants known-bad inputs and confirms they are caught</td><td><code>verify.py</code> in this portfolio</td></tr>
+        <tr><td><strong>HPC orchestration</strong> &mdash; SLURM submission, monitoring, results management, allowlist authorisation, environment integrity checks, readiness checks that refuse to launch when preconditions fail</td><td>Research computing environment I build at SMU; institutional, not published</td></tr>
+        
+        <tr><td><strong>Dependency pinning and environment reproduction</strong></td><td><code>environment.yml</code> and <code>requirements.txt</code> with versions read from the environment that produced the results, not assembled by hand</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Environment integrity, since it is the kind of thing this work turns up</h2>
+    <p class="lede-sans">The research computing environment I build checks the integrity of shared software environments before anything is submitted, and that check has found a real misconfiguration on a shared system &mdash; one that nothing else was looking for. The specifics are not published, because the issue is on a live shared system and describing it publicly before it is fixed would be handing someone a map. The point is that the check exists and that it found something, which is the argument for writing it.</p>
+  </section>
+
+  <section>
+    <h2>What I have not done</h2>
+    <div class="callout">
+      <p>Checkpoint portability across platforms and library versions is <strong>not</strong> tested; the determinism result is scoped to the same platform and version and says so. Software test counts for the engine are currently unreconciled between two sessions and neither number is presented as the count. No scientific validation of any of the three systems exists yet.</p>
+      <p>The reference validation above is the specification for closing that last gap: running it <em>through</em> the engine would turn it into a permanent regression test on the engine's own numerics.</p>
+    </div>
+  </section>
+
+  <a class="back" href="../index.html">Full portfolio</a>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Written with AI assistance; the scientific claims, their classification and their limitations are mine.</p>
+  </div>
+</footer>
+
+</body>
+</html>
